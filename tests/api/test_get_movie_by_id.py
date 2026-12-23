@@ -1,20 +1,29 @@
+import pytest
 import requests
 from allure import description, feature, severity, severity_level, step, title
+from config.settings import Settings
 
 
+MOVIE_ID_GENTLEMEN = Settings.MOVIE_ID_GENTLEMEN
+SEARCH_QUERY_GENTLEMEN = Settings.SEARCH_QUERY_GENTLEMEN
+
+
+@pytest.mark.api
 @feature("API: Получение информации о фильме")
 @severity(severity_level.CRITICAL)
 class TestGetMovieById:
     """Тесты получения информации о фильме по его ID."""
 
-    @title("Получение карточки фильма по валидному ID")
+    @title(f"Получение карточки фильма по валидному ID ({MOVIE_ID_GENTLEMEN})")
     @description(
-        "Проверяем, что запрос информации о фильме по ID 1143242 ('Джентльмены') "
-        "возвращает корректные данные со статус-кодом 200."
+        f"Проверяем, что запрос информации о фильме по ID "
+        f"{MOVIE_ID_GENTLEMEN} "
+        f"('{SEARCH_QUERY_GENTLEMEN}') "
+        f"возвращает корректные данные со статус-кодом 200."
     )
     def test_get_movie_by_valid_id(self, api_client: requests.Session) -> None:
-        movie_id = 1143242
-        expected_name = "Джентльмены"
+        movie_id = MOVIE_ID_GENTLEMEN
+        expected_name = SEARCH_QUERY_GENTLEMEN
 
         with step(f"Отправляем GET-запрос на /v1.5/movie/{movie_id}"):
             response = api_client.get(
@@ -24,7 +33,8 @@ class TestGetMovieById:
 
         with step("Проверяем статус-код 200"):
             assert response.status_code == 200, (
-                f"Ожидали 200, получили {response.status_code}. Ответ: {response.text}"
+                f"Ожидали 200, получили {response.status_code}. "
+                f"Ответ: {response.text}"
             )
 
         with step("Проверяем структуру и данные ответа"):
@@ -32,7 +42,7 @@ class TestGetMovieById:
 
             # 1. Проверяем, что ID в ответе совпадает с запрошенным
             actual_id = data.get("id") or data.get("kinopoiskId")
-            assert actual_id == movie_id, (
+            assert str(actual_id) == str(movie_id), (
                 f"Ожидали ID {movie_id}, получили {actual_id}"
             )
             print(f"ID фильма в ответе совпадает: {actual_id}")

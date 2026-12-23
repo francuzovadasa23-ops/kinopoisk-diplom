@@ -1,42 +1,52 @@
+import pytest
 from selenium.webdriver.remote.webdriver import WebDriver
-from allure import description, feature, severity, severity_level, step, title
+from allure import (description, feature, story, severity,
+                    severity_level, step, title)
 from tests.ui.pages.filtered_movies_page import FilteredMoviesPage
+from config.settings import Settings
 
 
-@feature("UI: Комбинированная фильтрация")
+GENRE_DRAMA = Settings.GENRE_DRAMA
+YEAR_2021 = Settings.YEAR_2021
+COUNTRY_RUSSIA = Settings.COUNTRY_RUSSIA
+GENRE_DRAMA_URL = Settings.GENRE_DRAMA_URL
+
+
+@pytest.mark.ui
+@feature("UI-тесты Кинопоиск")
+@story("Комбинированная фильтрация")
 @severity(severity_level.NORMAL)
 class TestCombinedFilter:
     """Тесты комбинированной фильтрации фильмов."""
 
-    @title("Комбинированная фильтрация: Жанр + Год + Страна")
+    @title(f"Комбинированная фильтрация: "
+           f"{GENRE_DRAMA} + {YEAR_2021} + {COUNTRY_RUSSIA}")
     @description(
-        "Проверяем сценарий применения нескольких фильтров одновременно. "
-        "Используем жанр 'Драмы' "
-        "и добавляем дополнительные фильтры '2021 год' и 'Россия'."
+        f"Проверяем сценарий применения нескольких фильтров одновременно. "
+        f"Используем жанр '{GENRE_DRAMA}' "
+        f"и добавляем дополнительные фильтры "
+        f"'{YEAR_2021} год' и '{COUNTRY_RUSSIA}'."
     )
-    def test_combined_filter_drama_2021_russia(self, driver: WebDriver) -> None:
+    def test_combined_filter(self, driver: WebDriver) -> None:
         """Тест комбинированной фильтрации через UI."""
         filtered_page = FilteredMoviesPage(driver)
 
-        genre = "Драмы"
-        year = "2021"
-        country = "Россия"
-
-        with step("Открываем страницу жанра 'Драмы'"):
-            driver.get("https://www.kinopoisk.ru/lists/movies/genre--drama/")
+        with step(f"Открываем страницу жанра '{GENRE_DRAMA}'"):
+            driver.get(GENRE_DRAMA_URL)
 
         with step("Закрываем модальное окно через JavaScript"):
             filtered_page.close_modal_via_js()
 
-        with step("Проверяем, что открылась страница жанра 'Драмы'"):
-            is_loaded = filtered_page.is_genre_page_loaded(genre)
-            assert is_loaded, f"Не удалось загрузить страницу жанра '{genre}'"
+        with step(f"Проверяем, что открылась страница жанра '{GENRE_DRAMA}'"):
+            is_loaded = filtered_page.is_genre_page_loaded(GENRE_DRAMA)
+            assert is_loaded, (f"Не удалось загрузить страницу жанра "
+                               f"'{GENRE_DRAMA}'")
 
-        with step("Выбираем фильтр 'Годы' = 2021"):
-            filtered_page.select_year(year)
+        with step(f"Выбираем фильтр 'Годы' = {YEAR_2021}"):
+            filtered_page.select_year(YEAR_2021)
 
-        with step("Выбираем фильтр 'Страны' = Россия"):
-            filtered_page.select_country(country)
+        with step(f"Выбираем фильтр 'Страны' = {COUNTRY_RUSSIA}"):
+            filtered_page.select_country(COUNTRY_RUSSIA)
 
         with step("Проверяем, что список фильмов не пуст"):
             movies_count = filtered_page.get_movies_count()

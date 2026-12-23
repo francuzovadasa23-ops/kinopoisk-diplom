@@ -5,12 +5,15 @@ from selenium.webdriver.support import expected_conditions as EC
 
 
 class FilteredMoviesPage(BasePage):
-    """Страница со списком фильмов, отфильтрованных по жанру и другим параметрам."""
+    """Страница со списком фильмов,
+    отфильтрованных по жанру и другим параметрам."""
 
-    PAGE_HEADING: tuple[str, str] = (
-        By.XPATH, "//h1[.//div[contains(text(), 'Драмы')]]")
-    MOVIE_TITLES: tuple[str, str] = (By.CSS_SELECTOR, "[class*='styles_mainTitle']")
-    YEAR_FILTER_BUTTON: tuple[str, str] = (By.CSS_SELECTOR, "button[aria-label='Годы']")
+    PAGE_HEADING: tuple[str, str] = (By.TAG_NAME, "h1")
+    MOVIE_TITLES: tuple[str, str] = (
+        By.CSS_SELECTOR,
+        "a[data-test-id='next-link'] [class*='mainTitle'] span")
+    YEAR_FILTER_BUTTON: tuple[str, str] = (
+        By.CSS_SELECTOR, "button[aria-label='Годы']")
     COUNTRY_FILTER_BUTTON: tuple[str, str] = (
         By.CSS_SELECTOR, "button[aria-label='Страны']")
 
@@ -18,7 +21,8 @@ class FilteredMoviesPage(BasePage):
         """Проверяет, что заголовок страницы содержит название жанра."""
         try:
             wait = WebDriverWait(self.driver, 15)
-            heading = wait.until(EC.visibility_of_element_located(self.PAGE_HEADING))
+            heading = wait.until(EC.visibility_of_element_located(
+                self.PAGE_HEADING))
             return genre_name in heading.text
         except Exception as e:
             print(f"Ошибка при поиске заголовка: {e}")
@@ -49,7 +53,8 @@ class FilteredMoviesPage(BasePage):
 
     def select_country(self, country: str) -> None:
         """Открывает фильтр 'Страны' и выбирает нужную страну."""
-        country_button = self.find_element(self.COUNTRY_FILTER_BUTTON, timeout=10)
+        country_button = self.find_element(
+            self.COUNTRY_FILTER_BUTTON, timeout=10)
         self.driver.execute_script("arguments[0].click();", country_button)
         print("Открыт фильтр 'Страна'")
 

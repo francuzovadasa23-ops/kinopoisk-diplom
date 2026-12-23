@@ -1,10 +1,14 @@
+import pytest
 from selenium.webdriver.remote.webdriver import WebDriver
-from allure import description, feature, severity, severity_level, step, title
+from allure import (description, feature, story, severity,
+                    severity_level, step, title)
 from tests.ui.pages.main_page import MainPage
 from tests.ui.pages.movie_page import MoviePage
 
 
-@feature("UI: Карточка фильма/сериала")
+@pytest.mark.ui
+@feature("UI-тесты Кинопоиск")
+@story("Навигация по карточкам фильмов")
 @severity(severity_level.CRITICAL)
 class TestMovieCardNavigation:
     """Тесты перехода к карточке фильма или сериала."""
@@ -34,7 +38,8 @@ class TestMovieCardNavigation:
         with step("Кликаем по первой карточке"):
             main_page.click_first_movie_poster()
 
-        with step("Проверяем, что URL изменился на страницу фильма или сериала"):
+        with step("Проверяем, что URL изменился "
+                  "на страницу фильма или сериала"):
             is_valid_url = movie_page.is_valid_film_url()
             assert is_valid_url, (
                 f"URL не содержит '/film/' или '/series/'. "
@@ -42,7 +47,8 @@ class TestMovieCardNavigation:
             )
             print(f"URL страницы: {driver.current_url}")
 
-        with step("Проверяем, что заголовок на странице соответствует ожидаемому"):
+        with step("Проверяем, что заголовок на странице "
+                  "соответствует ожидаемому"):
             is_title_correct = movie_page.is_movie_page_loaded(expected_title)
             assert is_title_correct, (
                 f"Заголовок страницы не содержит '{expected_title}'"

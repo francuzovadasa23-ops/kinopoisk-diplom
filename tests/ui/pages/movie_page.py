@@ -11,7 +11,8 @@ class MoviePage(BasePage):
 
     def is_movie_page_loaded(self, expected_title_part: str) -> bool:
         """
-        Проверяет, что страница фильма загрузилась и заголовок содержит ожидаемое слово.
+        Проверяет, что страница фильма загрузилась
+        и заголовок содержит ожидаемое слово.
         """
         try:
             title_element = self.find_element(self.MOVIE_TITLE, timeout=10)
@@ -21,7 +22,8 @@ class MoviePage(BasePage):
             if is_match:
                 print(f"Заголовок страницы совпадает: '{actual_title}'")
             else:
-                print(f"Заголовок не совпадает. Ожидали '{expected_title_part}', "
+                print(f"Заголовок не совпадает. "
+                      f"Ожидали '{expected_title_part}', "
                       f"получили '{actual_title}'")
             return is_match
         except Exception as e:
@@ -55,8 +57,9 @@ class MoviePage(BasePage):
         first_actor = actors[0]
         original_url = self.driver.current_url
 
-        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});",
-                                   first_actor)
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center'});",
+            first_actor)
         first_actor.click()
         print("Кликнули по первому актёру")
 

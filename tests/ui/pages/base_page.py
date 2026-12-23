@@ -30,7 +30,8 @@ class BasePage:
         """)
         print("Модальное окно удалено через JavaScript")
 
-    def find_element(self, locator: tuple[str, str], timeout: int | None = None) -> Any:
+    def find_element(
+            self, locator: tuple[str, str], timeout: int | None = None) -> Any:
         """Явное ожидание появления элемента на странице."""
         wait = WebDriverWait(self.driver, timeout or self.timeout)
         return wait.until(EC.presence_of_element_located(locator))

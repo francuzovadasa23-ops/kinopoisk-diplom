@@ -9,7 +9,8 @@ class CategoriesPage(BasePage):
 
     GENRE_FILTER_BUTTON: tuple[str, str] = (
         By.XPATH,
-        "//a[@data-test-id='next-link' and @href='/lists/categories/movies/8/']")
+        "//a[@data-test-id='next-link' "
+        "and @href='/lists/categories/movies/8/']")
 
     def open_categories_page(self) -> None:
         """Открывает страницу категорий."""
@@ -18,4 +19,5 @@ class CategoriesPage(BasePage):
     def click_genres_button(self) -> None:
         """Нажимает на кнопку 'Жанры' и переходит на страницу списка жанров."""
         self.click_element(self.GENRE_FILTER_BUTTON)
-        print("Кликнули по кнопке 'Жанры', переходим к выбору конкретного жанра")
+        print("Кликнули по кнопке 'Жанры', "
+              "переходим к выбору конкретного жанра")
